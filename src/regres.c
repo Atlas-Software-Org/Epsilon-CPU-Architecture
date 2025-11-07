@@ -2,6 +2,14 @@
 #include <string.h>
 #include <regres.h>
 
+#include <stdio.h>
+#define VERBOSE_REGTRACE
+#ifdef VERBOSE_REGTRACE
+#define regdbg(format, ...) printf(format, ##__VA_ARGS__)
+#else
+#define regdbg(s, ...)
+#endif
+
 regs_t* regs;
 
 epsilon_result_t regsinit() {
@@ -33,11 +41,17 @@ epsilon_result_t regsread(u8 regcode, u64* out) {
 			case REG_RSP:
 				*out = regs->sp;
 				break;
+			case REG_FLAGS:
+				*out = regs->flags;
+				break;
+			case REG_CONTEXT_ID:
+				*out = regs->reg_ctx_id;
 			default:
 				/* instruction operand fault (IPF) */
 				return EPSILON_STATUS_INVALID_REGISTER; 
 		}
 	}
+	regdbg("Read from register %u the value 0x%llX\n\r", regcode, *out);
 	return EPSILON_STATUS_OK;
 }
 
@@ -60,10 +74,14 @@ epsilon_result_t regswrite(u8 regcode, u64 in) {
 			case REG_RSP:
 				regs->sp = in;
 				break;
+			case REG_FLAGS:
+				regs->flags = in;
+				break;
 			default:
 				/* instruction operand fault (IPF) */
 				return EPSILON_STATUS_INVALID_REGISTER;
 		}
 	}
+	regdbg("Wrote to register %u the value 0x%llX\n\r", regcode, in);
 	return EPSILON_STATUS_OK;
 }

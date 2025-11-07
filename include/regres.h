@@ -8,6 +8,8 @@ typedef struct {
 	u64 page_table;
 	u64 rip;
 	u64 sb, sp;
+	u64 flags;
+	u64 reg_ctx_id;
 } regs_t;
 
 #define REG_R0	0
@@ -30,6 +32,15 @@ typedef struct {
 #define REG_RIP	17
 #define REG_RSB	18
 #define REG_RSP	19
+#define REG_FLAGS 20
+#define REG_CONTEXT_ID 21
+
+#define FLAG_CMPEQ  0b00001
+#define FLAG_CMPGT  0b00010
+#define FLAG_CMPGTE 0b00100
+#define FLAG_CMPLT  0b01000
+#define FLAG_CMPLTE 0b10000
+#define FLAG_ZERO   FLAG_CMPEQ
 
 epsilon_result_t regsinit();
 epsilon_result_t regsread(u8 regcode, u64* out);

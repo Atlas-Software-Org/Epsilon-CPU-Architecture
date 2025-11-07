@@ -3,6 +3,8 @@
 #include <memres.h>
 #include <regres.h>
 #include <code.h>
+#include <stack.h>
+#include <gfx.h>
 
 #define VERBOSE
 
@@ -45,7 +47,14 @@ int main(int argc, char** argv) {
 	result = regsinit();
 	print_err(result, "regsinit()");
 
+	result = stackinit();
+	print_err(result, "stackinit()");
+
+	result = gfxinit();
+	print_err(result, "gfxinit()");
+
 	result = load_code(argv[1]);
+	result = execute_at(0);
 
 	/* epilogue */
 
